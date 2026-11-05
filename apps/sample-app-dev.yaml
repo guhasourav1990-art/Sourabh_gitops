@@ -1,0 +1,21 @@
+# One ArgoCD Application per environment. dev and stage sync automatically; prod is manual
+# (a person presses sync, tied to a change request).
+# Replace REPO_URL with this repository's address when you point a real ArgoCD at it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-app-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: REPO_URL
+    targetRevision: main
+    path: gitops/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

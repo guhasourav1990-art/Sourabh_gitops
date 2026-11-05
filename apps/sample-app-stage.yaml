@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-app-stage
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: REPO_URL
+    targetRevision: main
+    path: gitops/overlays/stage
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-stage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
