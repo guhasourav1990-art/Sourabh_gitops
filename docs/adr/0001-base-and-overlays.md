@@ -13,7 +13,7 @@ Dev, stage and prod must run the same application definition so that promotion h
 3. **Kustomize base plus overlays (chosen).** The base is the single definition; each overlay states only what differs.
 
 ## Outcome
-`base/` holds the hardened application. `overlays/<env>/` sets the namespace and replica count. `apps/` holds the ArgoCD Applications: dev and stage sync automatically, **prod is synced manually under a change request**. CI renders every overlay and scans the result.
+Each service has a `base/` with the hardened application and `overlays/<env>/` folders that set the namespace, replica count and image digest, under `products/<product>/<service>/`. The hub generates the ArgoCD Applications from those folders (ADR 0002): dev and stage sync automatically, **prod is synced manually under a change request**. CI renders every overlay and scans the result.
 
 ## Consequences
 - A change to the base reaches every environment through the normal promotion order.

@@ -1,21 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sample-app
+  name: api
   annotations:
-    checkov.io/skip1: CKV_K8S_43=Promotion by digest is target state (see architecture 03 layer 2); the tag is replaced by CI.
-    checkov.io/skip2: CKV_K8S_11=CPU limits cause throttling on idle nodes; CPU requests and memory limits are set.
+    checkov.io/skip1: CKV_K8S_11=CPU limits cause throttling on idle nodes; CPU requests and memory limits are set.
   labels:
-    app.kubernetes.io/name: sample-app
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: orders
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: sample-app
+      app.kubernetes.io/name: api
+      app.kubernetes.io/part-of: orders
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: sample-app
+        app.kubernetes.io/name: api
+        app.kubernetes.io/part-of: orders
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -26,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: nginxinc/nginx-unprivileged:1.27
+          image: orders/api   # logical name; each overlay maps it to a registry digest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
