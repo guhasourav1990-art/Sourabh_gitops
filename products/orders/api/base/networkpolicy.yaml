@@ -1,0 +1,22 @@
+# Default for every service: nothing may call the pods except the same namespace and
+# namespaces the platform has labelled as ingress. Without this, any pod in the cluster could.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/part-of: orders
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              platform.example/ingress: "true"
+      ports:
+        - protocol: TCP
+          port: 8080
