@@ -80,7 +80,7 @@ Non-root user, read-only root filesystem, dropped capabilities, no service-accou
 | Rendered manifests pass the security scan (264 checks passed, 3 documented skips) | checkov | ✅ run locally |
 | The hub generates Applications from this layout | none | 🎯 needs a live hub; rendered only |
 | Overlays run on a real cluster | `scripts/local-demo.sh up` | 🎯 needs Docker; not yet run |
-| CI green on GitHub | none | 🎯 not yet run |
+| CI green on GitHub | [ci workflow](https://github.com/guhasourav1990-art/gitops-apps/actions/workflows/ci.yml) | ✅ ran in CI, green on main |
 
 ## Known gaps (on purpose, visible)
 
