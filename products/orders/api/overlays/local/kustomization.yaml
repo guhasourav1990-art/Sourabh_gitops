@@ -9,3 +9,18 @@ images:
   - name: orders/api
     newName: nginxinc/nginx-unprivileged
     newTag: "1.27"
+# The stand-in nginx image has no /livez or /readyz, so the local demo probes "/" instead.
+patches:
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/startupProbe/httpGet/path
+        value: /
+      - op: replace
+        path: /spec/template/spec/containers/0/livenessProbe/httpGet/path
+        value: /
+      - op: replace
+        path: /spec/template/spec/containers/0/readinessProbe/httpGet/path
+        value: /
