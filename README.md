@@ -35,7 +35,7 @@ products/
     <service>/
       base/             deployment, service: what is common to every environment
       overlays/
-        dev/            namespace, replica count, image digest
+        dev/            replica count, image digest (the hub creates the namespace)
         stage/
         prod/
         local/          optional: for the throwaway local demo; the hub ignores it
@@ -63,14 +63,14 @@ images:
 
 1. Copy `products/orders/api` to `products/<product>/<service>`.
 2. Edit the base: image logical name, ports, probes, resources.
-3. Adjust each overlay: replicas and namespace. Leave the `digest` line to the pipeline.
+3. Adjust each overlay's replica count. Leave the `digest` line to the pipeline. Don't add a `Namespace`: the hub creates it with the restricted pod-security label, and `scripts/check.sh` fails if an overlay ships one.
 4. Open a pull request. CI renders and scans every overlay; a reviewer approves. Once the platform has registered your product's clusters, the hub creates the Applications by itself.
 
 You never write an ArgoCD Application.
 
 ## The baseline every service inherits
 
-Non-root user, read-only root filesystem, dropped capabilities, no service-account token, resource requests, memory limit, health probes, and a namespace that enforces the restricted pod security standard. The scan in `scripts/check.sh` keeps it that way.
+Non-root user, read-only root filesystem, dropped capabilities, no service-account token, resource requests, memory limit, health probes, and a namespace (created by the hub) that enforces the restricted pod security standard. The scan in `scripts/check.sh` keeps it that way.
 
 ## Verified status
 

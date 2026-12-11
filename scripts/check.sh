@@ -11,6 +11,10 @@ for overlay in products/*/*/overlays/dev products/*/*/overlays/stage products/*/
   name="$(echo "$overlay" | tr '/' '_')"
   echo "== render $overlay"
   kubectl kustomize "$overlay" > "$out/$name.yaml"
+  # Products may not create cluster-scoped objects: the hub creates the namespace (argocd-platform, managedNamespaceMetadata).
+  if grep -qE '^kind: (Namespace|ClusterRole|ClusterRoleBinding|CustomResourceDefinition)$' "$out/$name.yaml"; then
+    echo "cluster-scoped resource in $overlay: the platform owns these" >&2; exit 1
+  fi
   # Every image must be pinned by digest, never by tag.
   if grep -E '^\s*image:' "$out/$name.yaml" | grep -vq '@sha256:'; then
     echo "image without a digest in $overlay" >&2; exit 1

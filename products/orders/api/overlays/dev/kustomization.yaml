@@ -3,7 +3,6 @@ kind: Kustomization
 # One cluster per environment, so the namespace is the product name in every environment.
 namespace: orders
 resources:
-  - namespace.yaml
   - ../../base
 # The shared pipeline rewrites this entry (kustomize edit set image) with the promoted digest, through a pull request.
 # The digest below is a placeholder of zeros until the first real build.
