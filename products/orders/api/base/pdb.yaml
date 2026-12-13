@@ -1,0 +1,15 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: orders
+spec:
+  # At most one pod down during voluntary disruptions (node drains, upgrades).
+  # With 1 replica in dev this still allows drains; with 2-3 it keeps capacity.
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+      app.kubernetes.io/part-of: orders
